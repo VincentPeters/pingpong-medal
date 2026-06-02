@@ -1,0 +1,15 @@
+# Brainstorming visual-companion artifacts
+.superpowers/
+
+# KiCad backups / autosave
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+fp-info-cache
+
+# Build artifacts
+build/
+*.hex
+*.elf
+*.o
