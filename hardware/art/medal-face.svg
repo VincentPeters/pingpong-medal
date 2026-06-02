@@ -5,16 +5,20 @@
 
   CONSTRAINTS (do not place art in these zones):
   1. Top keepout: lanyard hole near top edge, center approx (22.5, 3).
-     Keepout radius ~4.5 mm around hole → avoid y < ~9 mm (roughly).
+     Keepout radius ~4.5 mm around hole -> avoid y < ~9 mm (roughly).
   2. LED ring band: 8 LEDs at radius ~17 mm from center.
-     Avoid the annular band radius 14–20 mm from center (22.5, 22.5).
+     Avoid the annular band radius 14-20 mm from center (22.5, 22.5).
 
-  Usable art zone: central disc radius ≤ 13 mm, below top keepout.
-  All silkscreen art must be solid black fills/strokes on transparent background.
+  Usable art zone: central disc radius <= 13 mm, below top keepout.
+  Silkscreen is a SINGLE ink layer: all art is solid black fills/strokes on a
+  transparent background. No white fills (white = bare board, not ink).
 
   Groups:
-    #front-silk   → import to F.Silkscreen layer in KiCad
-    #back-rank-box → import to B.Silkscreen layer in KiCad
+    #front-silk    -> import to F.Silkscreen layer in KiCad
+    #back-rank-box -> import to B.Silkscreen layer in KiCad
+
+  NOTE for Inkscape refinement: convert <text> to paths before KiCad import so
+  geometry does not depend on system fonts.
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -26,55 +30,34 @@
   <g id="front-silk" fill="#000000" stroke="none">
 
     <!--
-      PING-PONG PADDLE MOTIF
-      Centered at (22.5, 19) — within radius 13 mm of board center, clear of top keepout (y>9).
-      Blade: ellipse, handle: small rectangle below blade.
-      Ball: small filled circle to the upper-right of paddle.
+      PING-PONG PADDLE MOTIF — single-color line art, tilted ~18 deg for energy.
+      Blade as an outline ring (gold shows through), solid handle. Ball separate.
+      All within radius 13 mm of center and clear of the top keepout (y > 9).
     -->
+    <g transform="rotate(-18 22.5 19)">
+      <!-- Paddle blade: clean outline ring -->
+      <ellipse cx="22.5" cy="17.5" rx="4.8" ry="5.3" fill="none" stroke="#000000" stroke-width="1.1"/>
+      <!-- Neck connecting blade to handle -->
+      <rect x="21.8" y="21.6" width="1.4" height="1.6" fill="#000000"/>
+      <!-- Handle -->
+      <rect x="21.5" y="22.6" width="2" height="4.2" rx="0.7" ry="0.7" fill="#000000"/>
+    </g>
 
-    <!-- Paddle blade: ellipse centered at (22.5, 18), rx=4.5 ry=5 -->
-    <ellipse cx="22.5" cy="18" rx="4.5" ry="5" fill="#000000"/>
-
-    <!-- Paddle "window" (inner cutout to show grip lines) — white circle punched out -->
-    <!-- We use a white filled circle to create the typical paddle face appearance -->
-    <ellipse cx="22.5" cy="17.5" rx="3.2" ry="3.6" fill="#ffffff"/>
-
-    <!-- Paddle grip lines (3 horizontal lines across face) -->
-    <rect x="19.5" y="15.5" width="6" height="0.5" fill="#000000"/>
-    <rect x="19.5" y="17.2" width="6" height="0.5" fill="#000000"/>
-    <rect x="19.5" y="18.9" width="6" height="0.5" fill="#000000"/>
-
-    <!-- Paddle handle: small rectangle below blade -->
-    <rect x="21.5" y="22.8" width="2" height="3.5" rx="0.4" ry="0.4" fill="#000000"/>
-
-    <!-- Ball: small filled circle upper-right of paddle, still within usable zone -->
-    <circle cx="27.5" cy="15" r="1.5" fill="#000000"/>
+    <!-- Ball: solid circle to the upper-right, with a short motion streak -->
+    <circle cx="28.3" cy="13.8" r="1.6" fill="#000000"/>
+    <rect x="29.6" y="13.4" width="2.4" height="0.8" rx="0.4" ry="0.4" fill="#000000" transform="rotate(-20 30.8 13.8)"/>
 
     <!--
-      TEXT LABELS
-      Placed in the lower central zone, clear of LED ring (radius 14–20 mm from center 22.5,22.5).
-      Radius at y=29 from center: sqrt(0^2 + 6.5^2) = 6.5 mm — safely inside radius 13 mm.
-      font-size ~3.5 mm, sans-serif.
+      TEXT LABELS — lower central zone, clear of the LED ring band (14-20 mm).
+      At y=30, radius from center = 7.5 mm; safely inside radius 13 mm.
     -->
+    <text x="22.5" y="30.0"
+      font-family="Arial, Helvetica, sans-serif" font-size="3.6" font-weight="bold"
+      text-anchor="middle" fill="#000000">KdG IoT</text>
 
-    <!-- "KdG IoT" — first text line -->
-    <text
-      x="22.5"
-      y="29.5"
-      font-family="Arial, Helvetica, sans-serif"
-      font-size="3.5"
-      font-weight="bold"
-      text-anchor="middle"
-      fill="#000000">KdG IoT</text>
-
-    <!-- "Ping Pong" — second text line -->
-    <text
-      x="22.5"
-      y="33.5"
-      font-family="Arial, Helvetica, sans-serif"
-      font-size="3.2"
-      text-anchor="middle"
-      fill="#000000">Ping Pong</text>
+    <text x="22.5" y="34.0"
+      font-family="Arial, Helvetica, sans-serif" font-size="3.2"
+      text-anchor="middle" fill="#000000">Ping Pong</text>
 
   </g>
 
@@ -82,30 +65,16 @@
   <g id="back-rank-box" fill="none" stroke="#000000">
 
     <!--
-      RANK BOX — small empty square ~6 mm, centered on the board back.
-      A human will write the rank (1–4) here by hand after assembly.
-      Positioned at center (22.5, 22.5), kept within board bounds.
+      RANK BOX — small empty rounded square, centered on the board back.
+      A human writes the rank (1-4) here by hand after assembly.
     -->
-    <rect
-      x="19.5"
-      y="19.5"
-      width="6"
-      height="6"
-      rx="0.5"
-      ry="0.5"
-      stroke="#000000"
-      stroke-width="0.4"
-      fill="none"/>
+    <rect x="18.5" y="20.5" width="8" height="8" rx="0.8" ry="0.8"
+      stroke="#000000" stroke-width="0.4" fill="none"/>
 
     <!-- "RANK" label above the box -->
-    <text
-      x="22.5"
-      y="18.8"
-      font-family="Arial, Helvetica, sans-serif"
-      font-size="2.2"
-      text-anchor="middle"
-      fill="#000000"
-      stroke="none">RANK</text>
+    <text x="22.5" y="19.2"
+      font-family="Arial, Helvetica, sans-serif" font-size="2.4"
+      text-anchor="middle" fill="#000000" stroke="none">RANK</text>
 
   </g>
 
