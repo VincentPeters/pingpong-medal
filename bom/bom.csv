@@ -1,0 +1,12 @@
+Ref,Qty,Part,Value,Footprint,Supplier,SupplierPN,UnitEUR,Notes
+U1,1,ATtiny1616-SN,,SOIC-20W,LCSC,C133158,1.20,Verify PN+stock on lcsc.com
+D0-D7,8,LED amber,2.0V,0805,LCSC,C72038,0.02,Amber 0805; verify Vf
+R1-R8,8,Resistor,470,0805,LCSC,C17710,0.005,470 ohm 0805
+C1,1,Capacitor,100nF,0805,LCSC,C49678,0.01,MLCC X7R
+C2,1,Capacitor,10uF,0805,LCSC,C15850,0.03,MLCC
+SW1,1,Slide switch SPDT,,SS-12D00,LCSC,C431540,0.30,Confirm footprint matches
+BT1,1,CR2032 holder,,Keystone 3034,LCSC,C70379,0.30,Confirm footprint matches
+J1,1,Header 1x03,,2.54mm,LCSC,C124378,0.02,Unpopulated UPDI pads
+BATT,1,CR2032 cell,,,local,-,0.30,Buy locally
+RING,1,Jump ring + lanyard,,,local,-,0.50,Per-rank ribbon color
+# TOTAL per medal (sum of Qty*UnitEUR): U1 1.20 + LEDs 0.16 + R 0.04 + C1 0.01 + C2 0.03 + SW1 0.30 + BT1 0.30 + J1 0.02 + cell 0.30 + ring 0.50 = 2.86 EUR components; add ENIG PCB share (~2-4 EUR) => ~5-7 EUR/medal
