@@ -1,0 +1,18 @@
+// firmware/medal/animations.cpp
+#include "animations.h"
+
+void spin_frame(uint32_t t_ms, uint32_t period_ms, uint8_t out[NUM_LEDS]) {
+  for (uint8_t i = 0; i < NUM_LEDS; i++) out[i] = 0;
+  if (period_ms == 0) { out[0] = 255; return; }
+  uint32_t phase = t_ms % period_ms;
+  uint8_t pos = (uint8_t)((phase * NUM_LEDS) / period_ms);  // 0..NUM_LEDS-1
+  const uint8_t tail[3] = {255, 90, 25};
+  for (uint8_t k = 0; k < 3; k++) {
+    uint8_t idx = (uint8_t)((pos + NUM_LEDS - k) % NUM_LEDS);
+    out[idx] = tail[k];
+  }
+}
+
+void pulse_frame(uint32_t /*t_ms*/, uint32_t /*period_ms*/, uint8_t out[NUM_LEDS]) {
+  for (uint8_t i = 0; i < NUM_LEDS; i++) out[i] = 0;  // stub until Task 1.5
+}
