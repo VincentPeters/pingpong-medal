@@ -1,7 +1,6 @@
 // firmware/test/test_main.cpp
 #include "../medal/animations.h"
 #include <cstdio>
-#include <cstdlib>
 
 static int g_failures = 0;
 #define CHECK(cond) do { \
@@ -35,7 +34,40 @@ static void test_pulse_triangle() {
   CHECK(f[0] > 120 && f[0] < 135);        // ~half brightness on the up-ramp
 }
 
+static void test_spin_wraparound() {
+  uint8_t f[NUM_LEDS];
+  // period 800ms => 100ms/step; t=700 => head at LED7, tail wraps to 6 and 5.
+  spin_frame(700, 800, f);
+  CHECK(f[7] == 255);
+  CHECK(f[6] == 90);
+  CHECK(f[5] == 25);
+  CHECK(f[0] == 0);
+}
+
+static void test_spin_zero_period() {
+  uint8_t f[NUM_LEDS];
+  spin_frame(0, 0, f);          // degenerate: head on LED0, rest dark
+  CHECK(f[0] == 255);
+  CHECK(f[1] == 0);
+}
+
+static void test_pulse_downramp() {
+  uint8_t f[NUM_LEDS];
+  pulse_frame(750, 1000, f);    // symmetric descent: ~half brightness
+  CHECK(f[0] > 120 && f[0] < 135);
+}
+
+static void test_pulse_degenerate_period() {
+  uint8_t f[NUM_LEDS];
+  pulse_frame(0, 1, f);         // period_ms <= 1 -> all off, no div-by-zero
+  CHECK(f[0] == 0);
+}
+
 int main() {
+  test_spin_wraparound();
+  test_spin_zero_period();
+  test_pulse_downramp();
+  test_pulse_degenerate_period();
   test_pulse_triangle();
   test_spin_lead_position();
   if (g_failures == 0) { printf("ALL TESTS PASSED\n"); return 0; }
