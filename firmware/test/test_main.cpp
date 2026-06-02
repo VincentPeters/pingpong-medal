@@ -22,7 +22,21 @@ static void test_spin_lead_position() {
   CHECK(f[0] == 90);
 }
 
+static void test_pulse_triangle() {
+  uint8_t f[NUM_LEDS];
+  pulse_frame(0, 1000, f);
+  CHECK(f[0] == 0);                       // starts dark
+  for (int i = 1; i < NUM_LEDS; i++) CHECK(f[i] == f[0]);  // all LEDs equal
+
+  pulse_frame(500, 1000, f);
+  CHECK(f[0] == 255);                     // peak at half period
+
+  pulse_frame(250, 1000, f);
+  CHECK(f[0] > 120 && f[0] < 135);        // ~half brightness on the up-ramp
+}
+
 int main() {
+  test_pulse_triangle();
   test_spin_lead_position();
   if (g_failures == 0) { printf("ALL TESTS PASSED\n"); return 0; }
   printf("%d FAILURE(S)\n", g_failures); return 1;
