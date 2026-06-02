@@ -13,3 +13,8 @@ build/
 *.hex
 *.elf
 *.o
+
+# Python / circuit-synth
+.venv/
+__pycache__/
+*.pyc
