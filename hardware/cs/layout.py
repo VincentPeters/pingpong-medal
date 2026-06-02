@@ -130,7 +130,8 @@ def main():
         placed += 1
     print(f"Placed {placed} footprints")
 
-    # Round board outline on Edge.Cuts
+    # Round board outline on Edge.Cuts (MUST exist before filling zones — the
+    # zone filler clips the pour to the board edge).
     circ = pcbnew.PCB_SHAPE(board)
     circ.SetShape(pcbnew.SHAPE_T_CIRCLE)
     circ.SetLayer(pcbnew.Edge_Cuts)
@@ -148,6 +149,9 @@ def main():
     hole.SetWidth(mm(0.15))
     board.Add(hole)
 
+    # GND pours are added in a second pass (add_pours.py) on the saved board —
+    # filling a zone on a CreateEmptyBoard() in-memory board segfaults; on a
+    # loaded board it's stable.
     pcbnew.SaveBoard(OUT, board)
     print(f"Saved {OUT}")
     print(f"pcbnew {pcbnew.Version()}")

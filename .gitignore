@@ -18,3 +18,15 @@ build/
 .venv/
 __pycache__/
 *.pyc
+
+# Local tool binaries
+.tools/
+
+# EDA intermediates
+*.dsn
+*.ses
+*-drc.rpt
+erc.rpt
+*.log
+*.err
+.history/

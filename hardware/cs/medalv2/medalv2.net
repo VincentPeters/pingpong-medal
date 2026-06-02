@@ -1,0 +1,1560 @@
+(export
+	(version "E")
+	(design
+		(source "medalv2.kicad_sch")
+		(date "2026-06-02T14:02:00+0200")
+		(tool "Circuit-Synth Exporter v0.1.0")
+		(sheet
+			(number "1")
+			(name "root")
+			(tstamps "/eeeda2ab-4f62-488f-bcdc-cb642cf9d4d2/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "root.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "U1")
+			(footprint "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm")
+			(description "20MHz, 16kB Flash, 2kB SRAM, 256B EEPROM, SOIC-20")
+			(fields
+				(field
+					(name "Footprint") "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny3216_ATtiny1616-data-sheet-40001997B.pdf")
+				(field
+					(name "Description") "20MHz, 16kB Flash, 2kB SRAM, 256B EEPROM, SOIC-20")
+			)
+			(libsource
+				(lib "MCU_Microchip_ATtiny")
+				(part "ATtiny1616-S")
+				(description "20MHz, 16kB Flash, 2kB SRAM, 256B EEPROM, SOIC-20")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*7.5x12.8mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e35dde0d-f10a-4cc7-8be1-b73e2b43a9ff")
+		)
+		(comp
+			(ref "BT1")
+			(value "CR2032")
+			(footprint "Battery:BatteryHolder_Keystone_3034_1x20mm")
+			(description "Single-cell battery")
+			(fields
+				(field
+					(name "Footprint") "Battery:BatteryHolder_Keystone_3034_1x20mm")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Single-cell battery")
+			)
+			(libsource
+				(lib "Device")
+				(part "Battery_Cell")
+				(description "Single-cell battery")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d5be8684-0a44-4b7d-a0c7-e19ea53b4300")
+		)
+		(comp
+			(ref "SW1")
+			(value "slide")
+			(footprint "Button_Switch_THT:SW_E-Switch_EG1218_SPDT")
+			(description "Switch, single pole double throw")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_E-Switch_EG1218_SPDT")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Switch, single pole double throw")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_SPDT")
+				(description "Switch, single pole double throw")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "74a72fae-3b6a-4028-80ca-db1d513d044d")
+		)
+		(comp
+			(ref "C1")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e05209e3-401c-4fbc-bd3d-07f8c3d0f15a")
+		)
+		(comp
+			(ref "C2")
+			(value "10uF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5c3640bf-d959-454d-96f3-f245ca2e143e")
+		)
+		(comp
+			(ref "R1")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "13d49385-190b-47de-a66d-f5a9fcb432c0")
+		)
+		(comp
+			(ref "D1")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c32acb2d-0ba5-4226-8bb9-ba58945e9d5e")
+		)
+		(comp
+			(ref "R2")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "64c6ad23-854d-45d0-9351-f8954fff118e")
+		)
+		(comp
+			(ref "D2")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "85f59ec1-cd1a-49fb-ba33-03aa25f370fb")
+		)
+		(comp
+			(ref "R3")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9fd5941b-be08-4cce-b399-e7facf07847e")
+		)
+		(comp
+			(ref "D3")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ef00b03c-92ea-409c-a230-a0830883a44a")
+		)
+		(comp
+			(ref "R4")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3021ac0f-1c2b-46f8-8e10-01a100a51bff")
+		)
+		(comp
+			(ref "D4")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0f5546b9-73c3-4f28-b409-9654b5649779")
+		)
+		(comp
+			(ref "R5")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0f0c803a-3f6f-4244-84ea-4aadbea841b2")
+		)
+		(comp
+			(ref "D5")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "999cb1a5-de6a-454a-83ab-10f21c5cd979")
+		)
+		(comp
+			(ref "R6")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "893df8a3-b16f-4496-a206-62f1a23b9ab2")
+		)
+		(comp
+			(ref "D6")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "daf3a584-ad6a-43b8-a534-eb1c64db885d")
+		)
+		(comp
+			(ref "R7")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f7d7c3c5-a0dd-4015-8150-2c72bc1faad5")
+		)
+		(comp
+			(ref "D7")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3cb7f14d-b815-495e-bc44-46508fde5e87")
+		)
+		(comp
+			(ref "R8")
+			(value "470")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "26735d1f-f6a4-401a-967b-032cddf23a7f")
+		)
+		(comp
+			(ref "D8")
+			(value "amber")
+			(footprint "LED_SMD:LED_0805_2012Metric")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e38b13e4-db56-4c8e-aa97-d6173240d7ca")
+		)
+		(comp
+			(ref "J1")
+			(value "UPDI")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x03, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+				(field
+					(name "Datasheet") "")
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x03_Pin")
+				(description "Generic connector, single row, 01x03, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "circuit.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5b11dec5-6da8-4724-a616-6eccfd971b66")
+		)
+	)
+	(libparts
+		(libpart
+			(lib "MCU_Microchip_ATtiny")
+			(part "ATtiny1616-S")
+			(description "20MHz, 16kB Flash, 2kB SRAM, 256B EEPROM, SOIC-20")
+			(docs "http://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny3216_ATtiny1616-data-sheet-40001997B.pdf")
+			(footprints
+				(fp "SOIC*7.5x12.8mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "")
+				(field
+					(name "Footprint") "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny3216_ATtiny1616-data-sheet-40001997B.pdf")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "?")
+					(name "PA4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PA5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PA6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PA7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PB5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PB4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PB3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PB2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PB1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PB0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PC0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PC3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "~{RESET}/PA0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PA1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PA2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "PA3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "?")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Battery_Cell")
+			(description "Single-cell battery")
+			(docs "~")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "CR2032")
+				(field
+					(name "Footprint") "Battery:BatteryHolder_Keystone_3034_1x20mm")
+				(field
+					(name "Datasheet") "")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "+")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_SPDT")
+			(description "Switch, single pole double throw")
+			(docs "~")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "slide")
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_E-Switch_EG1218_SPDT")
+				(field
+					(name "Datasheet") "")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "C")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(docs "~")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "100nF")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(docs "~")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "470")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "LED")
+			(description "Light emitting diode")
+			(docs "~")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "amber")
+				(field
+					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+				(field
+					(name "Datasheet") "")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "Conn_01x03_Pin")
+			(description "Generic connector, single row, 01x03, script generated")
+			(docs "~")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "UPDI")
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+				(field
+					(name "Datasheet") "")
+			)
+			(pins
+				(pin
+					(num "?")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "?")
+					(name "Pin_3")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector")
+			(uri "/usr/share/kicad/symbols/Connector.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "/usr/share/kicad/symbols/Device.kicad_sym")
+		)
+		(library
+			(logical "MCU_Microchip_ATtiny")
+			(uri "/usr/share/kicad/symbols/MCU_Microchip_ATtiny.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "/usr/share/kicad/symbols/Switch.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "VCC")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pintype "power_in")
+				(pinfunction "VCC")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "B")
+			)
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "Pin_2")
+			)
+		)
+		(net
+			(code "2")
+			(name "LED3")
+			(node
+				(ref "U1")
+				(pin "2")
+				(pintype "bidirectional")
+				(pinfunction "PA4")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "LED4")
+			(node
+				(ref "U1")
+				(pin "3")
+				(pintype "bidirectional")
+				(pinfunction "PA5")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "LED5")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pintype "bidirectional")
+				(pinfunction "PA6")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "LED6")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pintype "bidirectional")
+				(pinfunction "PA7")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "LED7")
+			(node
+				(ref "U1")
+				(pin "11")
+				(pintype "bidirectional")
+				(pinfunction "PB0")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "UPDI")
+			(node
+				(ref "U1")
+				(pin "16")
+				(pintype "bidirectional")
+				(pinfunction "~{RESET}/PA0")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "Pin_1")
+			)
+		)
+		(net
+			(code "8")
+			(name "LED0")
+			(node
+				(ref "U1")
+				(pin "17")
+				(pintype "bidirectional")
+				(pinfunction "PA1")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "LED1")
+			(node
+				(ref "U1")
+				(pin "18")
+				(pintype "bidirectional")
+				(pinfunction "PA2")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "LED2")
+			(node
+				(ref "U1")
+				(pin "19")
+				(pintype "bidirectional")
+				(pinfunction "PA3")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "GND")
+			(node
+				(ref "U1")
+				(pin "20")
+				(pintype "power_in")
+				(pinfunction "GND")
+			)
+			(node
+				(ref "BT1")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "-")
+			)
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D5")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D6")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D7")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "D8")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "K")
+			)
+			(node
+				(ref "J1")
+				(pin "3")
+				(pintype "passive")
+				(pinfunction "Pin_3")
+			)
+		)
+		(net
+			(code "12")
+			(name "BATT_P")
+			(node
+				(ref "BT1")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "+")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "13")
+			(name "LED0_A")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "14")
+			(name "LED1_A")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "15")
+			(name "LED2_A")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "16")
+			(name "LED3_A")
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "17")
+			(name "LED4_A")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "18")
+			(name "LED5_A")
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "19")
+			(name "LED6_A")
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+		(net
+			(code "20")
+			(name "LED7_A")
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "2")
+				(pintype "passive")
+				(pinfunction "A")
+			)
+		)
+	)
+)

@@ -45,3 +45,43 @@ $cli="C:\Users\me\AppData\Local\Programs\KiCad\10.0\bin\kicad-cli.exe"
 & $cli sch erc  --output erc.rpt          medal\kdg_pingpong_medal.kicad_sch
 & $cli sch export pdf --output medal-sch.pdf medal\kdg_pingpong_medal.kicad_sch
 ```
+
+## PCB: code-driven layout + headless autoroute (medalv2/)
+
+The board was taken to a fully-routed 2-layer PCB **without the KiCad GUI**, using
+the KiCad `pcbnew` Python API + Freerouting. `medalv2/` is the working board (the
+user hand-edited some placement in KiCad; that placement is the source of truth).
+
+Scripts (run with KiCad's bundled python — has `pcbnew`):
+- `layout.py` — builds the initial placed board from the netlist (8-LED ring, MCU,
+  CR2032 holder/switch/UPDI, round 45 mm Edge.Cuts + 4 mm lanyard hole). Nets
+  assigned from the `.net`. **Regenerates placement — do not run against a
+  hand-edited board.**
+- `nudge.py` — moves specific parts (C1/C2 clear of U1, SW1 in from the edge, J1
+  clear of the holder). Footprint moves only.
+- `route_v2.py` — operates on `medalv2/` IN PLACE, preserving placement: strips old
+  tracks/zones, exports Specctra DSN, runs **Freerouting** headless (needs Java 25 +
+  `.tools/freerouting-2.2.4.jar`), imports the SES, and fills GND pours on both
+  layers. `BuildConnectivity()` before the fill is required or the filler orphans
+  the imported tracks.
+
+Hard-won gotchas (KiCad 10 headless `pcbnew`):
+- `ZONE_FILLER` segfaults on a `CreateEmptyBoard()` in-memory board; fill on a
+  loaded board, after Edge.Cuts exist, and call `board.BuildConnectivity()` first.
+- Use `board.RemoveNative(item)` (not `Remove`) to delete tracks/zones — `Remove`
+  hits a `thisown` SWIG-ownership bug.
+- `ImportSpecctraSES` re-creates GND zones; strip zones again after import so you
+  end with exactly your two pours (else duplicate-zone DRC cascade).
+- KiCad exports a *filled* zone to DSN as thousands of copper wires → Freerouting
+  chokes. Route the pour-LESS board, then pour afterward.
+
+### Result (medalv2): fully routed
+- 112 tracks, 2 vias, GND pour on F.Cu + B.Cu, **0 unconnected nets**.
+- Remaining DRC: ~12 cosmetic silkscreen overlaps (auto-placed refdes) + 1
+  back-side courtyard advisory (J1 pin near the large CR2032 holder — a placement
+  trade-off on a cramped 45 mm back; nudge in GUI if desired).
+- Renders: `medalv2-top.png`, `medalv2-bottom.png`.
+
+### Remaining to fab
+Tidy silkscreen, then `kicad-cli pcb export gerbers/drill`, merge the silkscreen art
+with **gerbolyze**, and run the **JLCDFM** pre-order check.
