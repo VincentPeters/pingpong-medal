@@ -13,6 +13,13 @@ void spin_frame(uint32_t t_ms, uint32_t period_ms, uint8_t out[NUM_LEDS]) {
   }
 }
 
-void pulse_frame(uint32_t /*t_ms*/, uint32_t /*period_ms*/, uint8_t out[NUM_LEDS]) {
-  for (uint8_t i = 0; i < NUM_LEDS; i++) out[i] = 0;  // stub until Task 1.5
+void pulse_frame(uint32_t t_ms, uint32_t period_ms, uint8_t out[NUM_LEDS]) {
+  uint8_t level = 0;
+  if (period_ms > 0) {
+    uint32_t phase = t_ms % period_ms;
+    uint32_t half = period_ms / 2;
+    uint32_t up = (phase < half) ? phase : (period_ms - phase);
+    level = (uint8_t)((up * 255) / half);
+  }
+  for (uint8_t i = 0; i < NUM_LEDS; i++) out[i] = level;
 }
