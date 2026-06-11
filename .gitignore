@@ -1,12 +1,21 @@
-# Brainstorming visual-companion artifacts
+# Local AI-session artifacts
 .superpowers/
+.impeccable/
+.claude/
 
-# KiCad backups / autosave
+# KiCad backups / autosave / local settings
 *-backups/
 *.kicad_pcb-bak
 *.kicad_sch-bak
+*.kicad_prl
 _autosave-*
 fp-info-cache
+.history/
+
+# Dev-iteration boards (underscore-prefixed temp copies)
+_*.kicad_pcb
+_*.kicad_pro
+_*.kicad_prl
 
 # Build artifacts
 build/
@@ -22,11 +31,12 @@ __pycache__/
 # Local tool binaries
 .tools/
 
-# EDA intermediates
+# EDA intermediates / generated reports
 *.dsn
 *.ses
 *-drc.rpt
+*-drc.json
 erc.rpt
 *.log
 *.err
-.history/
+*-jlcpcb.zip
