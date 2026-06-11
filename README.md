@@ -5,9 +5,15 @@ A wearable PCB medal for the KdG Graduaat IoT ping-pong tournament. The board
 8-LED ring animation on power-up, a CR2032 on the back — and reflashing the chip
 with your own animation is part of the prize.
 
-| Front | Back |
+![The four finished medals on KdG lanyards, LED ring animation running](docs/screenshots/IMG_20260611_113117184.jpg)
+
+▶ Watch: [all four medals running](docs/screenshots/VID_20260611_113119922.mp4) ·
+[full animation demo](docs/screenshots/VID_20260609_153741362.mp4) ·
+[first board bring-up](docs/screenshots/VID_20260609_152656122.mp4)
+
+| Front (gold ENIG, LED comet) | Back (CR2032, switch, rank box) |
 |---|---|
-| ![front](hardware/cs/medalv2/medalv2-top.png) | ![back](hardware/cs/medalv2/medalv2-bottom.png) |
+| ![four medal fronts on lanyards](docs/screenshots/IMG_20260611_113055291.jpg) | ![medal backs with coin cell and marked rank](docs/screenshots/IMG_20260611_113102251.jpg) |
 
 The hardware was designed **code-first**: the schematic/netlist generated from
 Python with circuit-synth, the board placed, routed, and silkscreened headlessly
@@ -52,9 +58,19 @@ firmware\flash.ps1 -Port COM7 -Rank 1            # the real firmware; rank = vic
 
 1. Order boards from the gerbers + assembly files in `hardware/cs/medalv2/fab/`
    (JLCPCB assembles the top-side SMD; battery holder, switch, and header are
-   hand-soldered — parts list in `bom/bom.csv`).
+   hand-soldered — parts list in `bom/bom.csv`). The board renders:
+
+   | Front | Back |
+   |---|---|
+   | ![board render, front](hardware/cs/medalv2/medalv2-top.png) | ![board render, back](hardware/cs/medalv2/medalv2-bottom.png) |
+
 2. When they arrive, follow `hardware/cs/medalv2/FINISHING.md`, or
-   `hardware/cs/medalv2/BUILD_GUIDE.md` for the Arduino-Uno-as-programmer jig.
+   `hardware/cs/medalv2/BUILD_GUIDE.md` for the Arduino-Uno-as-programmer jig:
+
+   | Hand-soldering the holders | Flashing via the Uno jig |
+   |---|---|
+   | ![assembly bench: boards, holders, soldering iron](docs/screenshots/IMG_20260609_150844819.jpg) | ![medal in helping hands, wired to an Arduino Uno breadboard jig](docs/screenshots/IMG_20260609_152459662.jpg) |
+
 3. Hang it on a ribbon and lose gracefully at ping pong.
 
 Per-medal cost is roughly €5–7 including the PCB-assembly share.

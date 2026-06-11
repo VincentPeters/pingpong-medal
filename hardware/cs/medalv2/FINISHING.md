@@ -22,6 +22,8 @@ part match, LED polarity, and full circuit connectivity (firmware pin-map exact)
 
 1. **Hand-solder** BT1 (holder) and SW1 (switch). J1: solder a header only if you
    prefer that over pogo pins for flashing.
+
+   ![back of the medal with BT1 holder and SW1 soldered](../../../docs/screenshots/IMG_20260609_150926394.jpg)
 2. **Bring-up test (before inserting the battery):** power the board from the
    adapter's 3V3 via J1 (VCC+GND) and run the wiring self-test:
    ```powershell
