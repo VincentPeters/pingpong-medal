@@ -1,6 +1,6 @@
 // firmware/medal/medal.ino  — megaTinyCore, ATtiny1616
 #include <Arduino.h>
-#include <avr/sleep.h>
+#include <avr/eeprom.h>
 #include "animations.h"
 #include "config.h"
 
@@ -25,15 +25,6 @@ static void all_off() {
   for (uint8_t i = 0; i < NUM_LEDS; i++) digitalWrite(LED_PINS[i], LOW);
 }
 
-static void sleep_forever() {
-  all_off();
-  for (uint8_t i = 0; i < NUM_LEDS; i++) pinMode(LED_PINS[i], INPUT); // minimize draw
-  set_sleep_mode(SLEEP_MODE_PWR_DOWN);
-  sleep_enable();
-  sleep_cpu();            // no wake source configured: replay by toggling the switch
-  while (1) {}
-}
-
 void setup() {
   for (uint8_t i = 0; i < NUM_LEDS; i++) { pinMode(LED_PINS[i], OUTPUT); digitalWrite(LED_PINS[i], LOW); }
 
@@ -48,12 +39,20 @@ void setup() {
   // Intro: RANK victory pulses.
   for (uint8_t p = 0; p < RANK; p++) {
     uint32_t t0 = millis();
-    while (millis() - t0 < 700) { pulse_frame(millis() - t0, 700, f); show_frame(f, 8); }
+    while (millis() - t0 < 700) { pulse_frame(millis() - t0, 700, f); limit_current(f); show_frame(f, 8); }
   }
-  // Main: spinning comet until SHOW_MS elapses.
+  // Pick the next animation in the rotation; advance the EEPROM index so the next
+  // power-on plays a different one. Blank (0xFF) or stale index falls back to 0.
+  uint8_t stored = eeprom_read_byte((const uint8_t*)0);
+  uint8_t idx = (stored >= NUM_ROTATION) ? 0 : stored;
+  eeprom_update_byte((uint8_t*)0, (uint8_t)((idx + 1) % NUM_ROTATION));
+  // Main: loop the chosen animation forever — runs until SW1 cuts power.
   uint32_t start = millis();
-  while (millis() - start < SHOW_MS) { spin_frame(millis() - start, 800, f); show_frame(f, 8); }
-  sleep_forever();
+  for (;;) {
+    ROTATION[idx].fn(millis() - start, ROTATION[idx].period_ms, f);
+    limit_current(f);
+    show_frame(f, 8);
+  }
 #endif
 }
 
