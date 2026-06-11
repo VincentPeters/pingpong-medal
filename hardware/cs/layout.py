@@ -10,7 +10,7 @@ Edge.Cuts outline + a 4 mm lanyard hole. Net assignment comes straight from the
 netlist so the ratsnest/router knows every connection.
 
 Run with KiCad's bundled python (has pcbnew):
-    & "C:/Users/me/AppData/Local/Programs/KiCad/10.0/bin/python.exe" hardware/cs/layout.py
+    & "<KiCad install>/bin/python.exe" hardware/cs/layout.py
 """
 import math
 import os
@@ -24,7 +24,7 @@ NET = os.path.join(HERE, "medal", "kdg_pingpong_medal.net")
 OUT = os.path.join(HERE, "medal", "kdg_pingpong_medal.kicad_pcb")
 FP_BASE = os.environ.get(
     "KICAD_FP_BASE",
-    r"C:\Users\me\AppData\Local\Programs\KiCad\10.0\share\kicad\footprints",
+    r"C:\Program Files\KiCad\10.0\share\kicad\footprints",
 )
 
 # Footprint overrides for parts whose netlist footprint isn't in KiCad 10 stock libs.

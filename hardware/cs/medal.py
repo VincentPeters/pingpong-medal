@@ -8,7 +8,7 @@ LED pin-map contract (U1 SOIC-20 pin numbers).
 
 Run with the project venv (UTF-8 mode, KiCad 10 on PATH):
     $env:PYTHONUTF8=1
-    $env:Path += ";C:\\Users\\me\\AppData\\Local\\Programs\\KiCad\\10.0\\bin"
+    $env:Path += ";<KiCad install>\\bin"
     .\\.venv\\Scripts\\python.exe hardware\\cs\\medal.py
 """
 
