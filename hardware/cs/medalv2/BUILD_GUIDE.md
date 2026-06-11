@@ -12,8 +12,8 @@ as the UPDI programmer (no USB-serial adapter), verified against the board.
   medal runs at 3.2 V, where the datasheet caps 20 MHz to ≥4.5 V; 10 MHz is in spec to
   2.7 V, lower power, identical animation. Flashing still happens at the Uno's 5 V.
 
-> Your Uno enumerated as **COM7** (used in the commands below). If you replug it into a
-> different USB port and it changes, re-check with: `[System.IO.Ports.SerialPort]::GetPortNames()`
+> The commands below use **COM7** — replace it with your Uno's port. Find it with:
+> `[System.IO.Ports.SerialPort]::GetPortNames()` (re-check if you replug into a different USB port)
 
 ---
 

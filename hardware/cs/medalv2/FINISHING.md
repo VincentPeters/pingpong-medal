@@ -28,7 +28,7 @@ part match, LED polarity, and full circuit connectivity (firmware pin-map exact)
    firmware\flash.ps1 -Port COM3 -BurnFuses -Test
    ```
    Each LED should light in turn (D1->D8). This confirms all 8 LEDs, the MCU, and
-   your solder joints in one shot. `-BurnFuses` sets the 20 MHz/BOD fuses (do it on
+   your solder joints in one shot. `-BurnFuses` sets the 10 MHz/BOD fuses (do it on
    each fresh chip's first flash).
 3. **Flash the medal firmware** (pick the rank 1-4 for this medal):
    ```powershell

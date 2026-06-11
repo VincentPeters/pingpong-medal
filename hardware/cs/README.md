@@ -10,13 +10,13 @@ the "AI can drive the hardware phases" proof-of-concept.
   slide switch, decoupling/bulk caps, UPDI header.
 
 ## How to run
-circuit-synth lives in the project venv. KiCad 10 is a per-user install, so put its
+circuit-synth lives in a project venv (`pip install circuit-synth`). Put KiCad's
 `bin` on PATH (for `kicad-cli`) and run Python in UTF-8 mode (circuit-synth prints
 emoji):
 
 ```powershell
 $env:PYTHONUTF8=1
-$env:Path += ";C:\Users\me\AppData\Local\Programs\KiCad\10.0\bin"
+$env:Path += ";<KiCad install>\bin"   # e.g. C:\Program Files\KiCad\10.0\bin
 Push-Location hardware\cs
 & "..\..\.venv\Scripts\python.exe" medal.py
 Pop-Location
@@ -41,9 +41,8 @@ This generates `medal/` (`.kicad_pro`, `.kicad_sch`, `.net`, `.json`).
 
 ## Verify
 ```powershell
-$cli="C:\Users\me\AppData\Local\Programs\KiCad\10.0\bin\kicad-cli.exe"
-& $cli sch erc  --output erc.rpt          medal\kdg_pingpong_medal.kicad_sch
-& $cli sch export pdf --output medal-sch.pdf medal\kdg_pingpong_medal.kicad_sch
+kicad-cli sch erc  --output erc.rpt          medal\kdg_pingpong_medal.kicad_sch
+kicad-cli sch export pdf --output medal-sch.pdf medal\kdg_pingpong_medal.kicad_sch
 ```
 
 ## PCB: code-driven layout + headless autoroute (medalv2/)
