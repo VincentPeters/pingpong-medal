@@ -68,6 +68,10 @@ Either of:
 - **A 3.3 V USB-serial adapter** (CP2102/CH340/FT232 — 3.3 V, not 5 V):
   `TX —[4.7 kΩ]— UPDI`, `RX — UPDI`, `3V3 — VCC`, `GND — GND`.
 
+The Uno jig, wired up:
+
+![wiring diagram: Arduino Uno through a breadboard with a 4.7 kΩ resistor on UPDI to the medal's J1 pads](hardware/cs/medalv2/wiring_jig.png)
+
 ### Flash
 
 On Windows, `flash.ps1` does compile + upload in one go:

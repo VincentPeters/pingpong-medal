@@ -33,6 +33,8 @@ as the UPDI programmer (no USB-serial adapter), verified against the board.
 
 Parts: Uno, breadboard, one 4.7 kΩ resistor, 3× Dupont leads (female end for J1).
 
+![wiring diagram: Uno 5V/GND/D6 through the breadboard (4.7 kΩ on UPDI) to medal J1](wiring_jig.png)
+
 ```
 Uno 5V   ───────────────►  breadboard (+) rail
 Uno GND  ───────────────►  breadboard (−) rail
