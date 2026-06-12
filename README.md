@@ -21,6 +21,16 @@ via the KiCad `pcbnew` API + Freerouting, and the animation core developed
 test-first on the host. See [docs/build-plan.md](docs/build-plan.md) for the
 journey and [docs/design.md](docs/design.md) for the design rationale.
 
+## How it works
+
+![Schematic overview: ATtiny1616 with an 8-LED ring, CR2032 + slide switch, and UPDI programming pads](hardware/cs/medal-sch.png)
+
+An ATtiny1616 sits at the center and direct-drives 8 LEDs in a ring, each through
+its own 470 Ω resistor (`PAx → R → LED → GND`). A CR2032 powers it through a
+slide switch; two caps decouple the rail. Three back pads (J1: GND/VCC/UPDI) let
+you reflash it. That's the whole circuit — generated and verified net-for-net
+against the netlist ([`hardware/cs/medal-sch.pdf`](hardware/cs/medal-sch.pdf)).
+
 ## Layout
 
 - `firmware/medal/` — megaTinyCore sketch + pure-C++ animation core
