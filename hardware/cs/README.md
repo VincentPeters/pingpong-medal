@@ -41,8 +41,20 @@ This generates `medal/` (`.kicad_pro`, `.kicad_sch`, `.net`, `.json`).
 
 ## Verify
 ```powershell
-kicad-cli sch erc  --output erc.rpt          medal\kdg_pingpong_medal.kicad_sch
-kicad-cli sch export pdf --output medal-sch.pdf medal\kdg_pingpong_medal.kicad_sch
+kicad-cli sch erc --output erc.rpt medal\kdg_pingpong_medal.kicad_sch
+```
+
+## Readable overview schematic (`medal-sch.pdf`)
+
+The auto-drawn KiCad sheet is label-based and scattered (see the ERC note above).
+For documentation, `draw_schematic.py` redraws the **same circuit** with real
+wires + standard VCC/GND power flags — ATtiny1616, the 8 resistor+LED chains,
+CR2032/slide-switch power, decoupling, and the UPDI pads. It is verified
+net-for-net against `medal/kdg_pingpong_medal.net`. Outputs `medal-sch.pdf`,
+`.svg`, and `.png` (embedded in [`docs/design.md`](../../docs/design.md)).
+
+```powershell
+.\..\..\.venv\Scripts\python.exe draw_schematic.py   # needs: pip install schemdraw
 ```
 
 ## PCB: code-driven layout + headless autoroute (medalv2/)
