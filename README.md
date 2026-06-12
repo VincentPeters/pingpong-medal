@@ -47,12 +47,64 @@ sh firmware/test/run-tests.sh
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616,clock=10internal firmware/medal
 ```
 
-**Flash a medal** (Windows; see `firmware/README.md` for the wiring):
+**Flash a medal:** see [Reflash your medal](#reflash-your-medal) below.
+
+## Reflash your medal
+
+Reprogramming the medal is the point — it's a wearable dev board. The three
+pads at the bottom of the back are the programming header **J1** (back view,
+lanyard hole up): **GND · VCC · UPDI**.
+
+**Take the CR2032 out while flashing** — the programmer powers the board.
+
+### What you need
+
+Either of:
+
+- **An Arduino Uno** (or Nano) + a 4.7 kΩ resistor + 3 jumper wires. One-time:
+  upload the vendored jtag2updi sketch to the Uno, then wire
+  `D6 —[4.7 kΩ]— UPDI`, `5V — VCC`, `GND — GND`. Full step-by-step with the
+  breadboard jig: [`hardware/cs/medalv2/BUILD_GUIDE.md`](hardware/cs/medalv2/BUILD_GUIDE.md).
+- **A 3.3 V USB-serial adapter** (CP2102/CH340/FT232 — 3.3 V, not 5 V):
+  `TX —[4.7 kΩ]— UPDI`, `RX — UPDI`, `3V3 — VCC`, `GND — GND`.
+
+### Flash
+
+On Windows, `flash.ps1` does compile + upload in one go:
 
 ```powershell
-firmware\flash.ps1 -Port COM7 -BurnFuses -Test   # first flash on a fresh chip + LED self-test
-firmware\flash.ps1 -Port COM7 -Rank 1            # the real firmware; rank = victory pulses
+firmware\flash.ps1 -Port COM7 -BurnFuses -Test   # first flash on a fresh chip: set fuses + LED self-test
+firmware\flash.ps1 -Port COM7 -Rank 1            # the medal firmware; rank = victory pulses (1-4)
+firmware\flash.ps1 -Port COM7 -Programmer serialupdi -Rank 2   # USB-serial adapter instead of Uno
 ```
+
+On other platforms, use `arduino-cli` directly with
+`--programmer jtag2updi` (or `serialupdi`) — commands in
+[`firmware/README.md`](firmware/README.md).
+
+### Make it yours
+
+The firmware is split so the fun part is easy and safe to hack:
+
+- **`firmware/medal/config.h`** — the knobs: `RANK` (victory pulses on
+  power-up), `SHOW_MS` (how long the show plays before the chip deep-sleeps),
+  `BLINK_TEST` (wiring self-test mode).
+- **`firmware/medal/animations.cpp`** — the animations. An animation is just a
+  function that fills 8 brightness bytes (0–255, one per LED) for a given time
+  `t_ms`. Edit `spin_frame` / `pulse_frame` or add your own frame function and
+  call it from `medal.ino`. No Arduino knowledge needed for this part — it's
+  pure C++ you can unit-test on your laptop:
+
+  ```sh
+  sh firmware/test/run-tests.sh
+  ```
+
+- Reflash, flip the switch, admire. Tip: keep only a few LEDs bright at any
+  instant — the CR2032 sags if you light all 8 at full brightness, and the
+  battery lasts much longer with comet/chase patterns.
+
+The medal plays its animation for ~12 s after you slide the switch ON, then the
+MCU goes to power-down sleep (µA). Cycle the switch to replay.
 
 ## Make your own
 
